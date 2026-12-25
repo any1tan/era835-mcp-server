@@ -1,0 +1,87 @@
+# ERA 835 MCP Server (`era835-mcp-server`)
+
+A lightweight, **zero-dependency, zero-PHI-storage** [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server for parsing **X12 835 Electronic Remittance Advice (ERA)** claim payments and **CARC/RARC denial codes**.
+
+Built for medical billing analysts, clinic RCM automation workflows, and AI coding agents that need deterministic X12 835 math (total billed, total paid, ranked `CO`/`PR`/`OA` adjustments) without sending patient files to third-party storage.
+
+---
+
+## Live Stateless Demo Endpoint (HTTP JSON-RPC 2.0)
+
+> **Privacy boundary**: The hosted endpoint is strictly stateless (zero database, zero payload logging, read-only container, claim IDs auto-masked). Send **synthetic or de-identified** X12 835 test payloads to the public demo; for real clinic PHI, run the **100% local `stdio` server** included in this repository so zero bytes ever leave your machine.
+
+- **Endpoint**: `https://api.any1tan.com/mcp/era835`
+- **Health**: `https://api.any1tan.com/mcp/era835/health`
+
+### Quick `curl` Test
+
+```bash
+# 1. List available MCP tools
+curl -sS -X POST https://api.any1tan.com/mcp/era835 \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+
+# 2. Parse a synthetic X12 835 remittance snippet
+curl -sS -X POST https://api.any1tan.com/mcp/era835 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+      "name": "parse_x12_835_denials",
+      "arguments": {
+        "edi_text": "BPR*I*120.50*C~CLP*CLM001*1*250.00*120.50~CAS*CO*45*90.00~CAS*PR*1*39.50~"
+      }
+    }
+  }'
+```
+
+---
+
+## Local `stdio` Mode (100% Offline for Real Clinic Workflows)
+
+Requires **Python 3.10+ only** (zero `pip` packages):
+
+```bash
+# Run built-in self-test
+python3 era835_mcp_stdio.py --selftest
+```
+
+### Add to Claude Desktop / Cursor / Windsurf / T3 Code (`mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "era835-local": {
+      "command": "python3",
+      "args": ["/path/to/era835-mcp-server/era835_mcp_stdio.py"]
+    }
+  }
+}
+```
+
+---
+
+## Exposed Tools
+
+| Tool | Description |
+| --- | --- |
+| `parse_x12_835_denials` | Parses `BPR`, `CLP`, and repeating `CAS` triplets from raw X12 835 (`~`-delimited) text into structured payment totals, masked claim IDs, and ranked CARC denial codes. |
+| `explain_carc_rarc_code` | Looks up common X12 835 CARC adjustment codes (`CO-45`, `CO-16`, `CO-18`, `CO-22`, `CO-29`, `CO-50`, `CO-97`, `CO-109`, `CO-197`, `PR-1`, `PR-2`, `PR-3`, `PR-204`, `OA-23`). |
+
+---
+
+## Self-Host HTTP Server (Docker)
+
+```bash
+docker build -t era835-mcp-server .
+docker run -d --name era835-mcp --read-only -p 8089:8089 era835-mcp-server
+```
+
+---
+
+## Browser Tool & License
+
+- Looking for a 100% local browser-based X12 835 viewer with Excel/CSV export and default-ON PHI masking? See [era835viewer.com](https://era835viewer.com/).
+- License: [MIT](LICENSE)

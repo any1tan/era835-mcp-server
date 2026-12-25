@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.any1tan/era835-mcp-server",
+  "description": "Zero-dependency, zero-PHI-storage MCP server for parsing X12 835 ERA remittance payments and CARC/RARC denial codes.",
+  "version": "0.2.0",
+  "repository": {
+    "url": "https://github.com/any1tan/era835-mcp-server",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.any1tan.com/mcp/era835"
+    }
+  ],
+  "tools": [
+    {
+      "name": "parse_x12_835_denials",
+      "description": "Parse synthetic/de-identified X12 835 ERA text into structured payment totals, masked claims, and ranked CARC denial codes."
+    },
+    {
+      "name": "explain_carc_rarc_code",
+      "description": "Explain common X12 835 CARC adjustment codes (e.g. CO-45, CO-16, PR-1, CO-197)."
+    }
+  ],
+  "license": "MIT"
+}
