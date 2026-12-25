@@ -81,7 +81,15 @@ docker run -d --name era835-mcp --read-only -p 8089:8089 era835-mcp-server
 
 ---
 
-## Browser Tool & License
+## Free Open-Source MCP vs Native Mac App (`ERA835Desk`)
 
-- Looking for a 100% local browser-based X12 835 viewer with Excel/CSV export and default-ON PHI masking? See [era835viewer.com](https://era835viewer.com/).
-- License: [MIT](LICENSE)
+| Workflow | `era835-mcp-server` (`MIT`) | Browser Workbench ([era835viewer.com](https://era835viewer.com/)) | **ERA835Desk for Mac** ([Mac App Store](https://apps.apple.com/us/app/era835desk-x12-835-inspector/id6841830911?mt=12)) |
+| --- | --- | --- | --- |
+| Parse `BPR`/`CLP`/`CAS` & CARC/RARC denials | Free (`stdio` + Streamable HTTP) | Free, 100% local browser memory | Included (100% offline native macOS) |
+| Default-ON PHI masking & balance check | Claim IDs masked | Interactive visual claim & SVC breakdown | Multi-file batch folder reconciliation |
+| Export clinic CSV / Excel / PDF packets | JSON tool response | Single-file CSV/Excel export | **Unlimited batch CSV/Excel/print reports (`$29.99` once, 0 subscription)** |
+| Download / Access | `python3 era835_mcp_stdio.py` | [era835viewer.com](https://era835viewer.com/) | [US Mac App Store](https://apps.apple.com/us/app/era835desk-x12-835-inspector/id6841830911?mt=12) · [Direct Notarized DMG](https://era835viewer.com/mac) |
+
+## License
+
+[MIT](LICENSE)
