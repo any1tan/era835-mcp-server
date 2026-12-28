@@ -1,0 +1,36 @@
+{
+  "name": "era835-mcp-server",
+  "version": "1.0.0",
+  "type": "module",
+  "mcpName": "io.github.any1tan/era835-mcp-server",
+  "description": "Zero-dependency, zero-PHI-storage MCP server for parsing X12 835 ERA remittance payments and CARC/RARC denial codes.",
+  "license": "MIT",
+  "homepage": "https://era835viewer.com",
+  "bin": {
+    "era835-mcp-server": "./bin/era835-mcp.mjs",
+    "era835-mcp": "./bin/era835-mcp.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node bin/era835-mcp.mjs --selftest && python3 era835_mcp_stdio.py --selftest && python3 era835_mcp_http.py --selftest",
+    "start": "node bin/era835-mcp.mjs"
+  },
+  "files": [
+    "bin/*.mjs",
+    "era835_mcp_stdio.py",
+    "era835_mcp_http.py",
+    "server.json",
+    "glama.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/any1tan/era835-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/any1tan/era835-mcp-server/issues"
+  }
+}
