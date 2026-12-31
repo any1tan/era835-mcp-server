@@ -90,6 +90,11 @@ docker run -d --name era835-mcp --read-only -p 8089:8089 era835-mcp-server
 | Export clinic CSV / Excel / PDF packets | JSON tool response | Single-file CSV/Excel export | **Unlimited batch CSV/Excel/print reports (`$29.99` once, 0 subscription)** |
 | Download / Access | `python3 era835_mcp_stdio.py` | [era835viewer.com](https://era835viewer.com/) | [US Mac App Store](https://apps.apple.com/us/app/era835desk-x12-835-inspector/id6841830911?mt=12) · [Direct Notarized DMG](https://era835viewer.com/mac) |
 
+## Related X12 277CA Claim Acknowledgment Tools & Technical Reference
+
+- **[X12 277CA Claim Acknowledgment Viewer & Rejection Decoder](https://era835viewer.com/x12-277ca-claim-acknowledgment-viewer)** — Decode HIPAA `005010X214` `STC` A3/A7/A8 rejections locally in browser RAM with zero PHI upload.
+- **[X12 277CA STC A3/A7/A8 Rejection Codes & Integer-Cent Batch Math (Gist)](https://gist.github.com/any1tan/a9c3aaa1b0acddcfb302768ceab99172)** — Worked `HL`/`TRN`/`STC`/`QTY`/`AMT` reconciliation reference.
+
 ## License
 
 [MIT](LICENSE)
