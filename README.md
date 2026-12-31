@@ -100,6 +100,10 @@ docker run -d --name era835-mcp --read-only -p 8089:8089 era835-mcp-server
 - **[X12 271 Eligibility & Jan Deductible Patient Cost Estimator](https://era835viewer.com/x12-271-eligibility-benefit-viewer-and-patient-cost-estimator)** — Decode HIPAA `005010X279A1` `271` `EB` segments (`1/6/C/A/B/G`, `IND`/`FAM`, `EB06` `23` vs `29`) and `AAA` rejection codes (`42/72/73/75`), and compute cent-exact BigInt January deductible-reset upfront patient collect & expected `835 CLP04` remittance locally with zero PHI upload.
 - **[HIPAA X12 271 EB Segment Decoding & January Deductible Waterfall Math (Gist)](https://gist.github.com/any1tan/12e8e5d872c54ba05c8ca0c287c82703)** — Worked `005010X279A1` `EB`/`AAA` precedence rules, BigInt waterfall & OOP-max stop-loss cap math, and zero-dependency Python 3 verifier.
 
+- **[X12 837P Claim Scrubber & CMS NPI Luhn-80840 Validator](https://era835viewer.com/x12-837p-claim-scrubber-and-npi-validator)** — Pre-screen HIPAA `005010X222A1` `837P` professional claims locally in browser RAM (`80840`-prefix Mod-10 NPI Luhn across Loops `2010AA`/`2010AB`/`2310A`/`2310B`, cent-exact `CLM02 == sum(SV102)` & `SE01` auto-repair, `2300 HI` ICD-10 decimal-dot scrub, `2400 SV107` pointer bounds `1..12`, and `POS 02/10` vs Telehealth `95/GT` checks).
+- **[ASC X12N 005010X222A1 837P Claim Scrubber & ISO/IEC 7812 Luhn-80840 NPI Spec (Gist)](https://gist.github.com/any1tan/c5e299b59dc6021f2d7890a689415044)** — Worked `80840` constant (`24`) proof, clearinghouse edit matrix, and zero-dependency Python 3 verifier.
+- **[835 PLB Adjustment Calculator](https://era835viewer.com/835-plb-adjustment-calculator)** & **[ERA 835 PLB Recoupment Sign Math, `BPR03='D'` Debits & 6-Row EFT Calendar Spec (Gist)](https://gist.github.com/any1tan/a5a1ee30d957f2e04b12659279a3ebcb)** — Signed `BPR02 == sum(CLP04) - sum(PLB)` penny-balance accounting (`WO` recoupment vs negative `L6` interest), `BPR03='D'` reversals, and dynamic 4/5/6-row monthly EFT grids (explicit January 2027 5th-Friday & Row-6 verification).
+
 ## License
 
 [MIT](LICENSE)
