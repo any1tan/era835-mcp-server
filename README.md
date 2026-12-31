@@ -97,6 +97,9 @@ docker run -d --name era835-mcp --read-only -p 8089:8089 era835-mcp-server
 - **[CMS-1500 Modifier & Place-of-Service Checker (Box 24D/24B)](https://era835viewer.com/cms-1500-modifier-pos-checker)** — Validate Box 24D CPT/HCPCS modifier sequencing (`25`, `59`, `XE/XS/XP/XU`, `50`, `TC/26`, `95`, `GT`, `GY`, `GZ`, `KX`) and Medicare/Commercial Telehealth `POS 10` vs `POS 02` rules locally in browser RAM with zero PHI upload.
 - **[CMS-1500 Box 24D Modifier Sequencing & Telehealth POS 10 vs 02 Guide (Gist)](https://gist.github.com/any1tan/adc900af5d24af5acb4eef839ab3ddbc)** — Payment-first `SV101-3`..`SV101-6` matrix, Medicare `POS 10` vs `POS 02` reimbursement rules, `CO-4`/`CO-97`/`CO-58`/`CO-16` prevention, and Python scrubber logic.
 
+- **[X12 271 Eligibility & Jan Deductible Patient Cost Estimator](https://era835viewer.com/x12-271-eligibility-benefit-viewer-and-patient-cost-estimator)** — Decode HIPAA `005010X279A1` `271` `EB` segments (`1/6/C/A/B/G`, `IND`/`FAM`, `EB06` `23` vs `29`) and `AAA` rejection codes (`42/72/73/75`), and compute cent-exact BigInt January deductible-reset upfront patient collect & expected `835 CLP04` remittance locally with zero PHI upload.
+- **[HIPAA X12 271 EB Segment Decoding & January Deductible Waterfall Math (Gist)](https://gist.github.com/any1tan/12e8e5d872c54ba05c8ca0c287c82703)** — Worked `005010X279A1` `EB`/`AAA` precedence rules, BigInt waterfall & OOP-max stop-loss cap math, and zero-dependency Python 3 verifier.
+
 ## License
 
 [MIT](LICENSE)
