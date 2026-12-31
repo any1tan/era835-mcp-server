@@ -94,6 +94,8 @@ docker run -d --name era835-mcp --read-only -p 8089:8089 era835-mcp-server
 
 - **[X12 277CA Claim Acknowledgment Viewer & Rejection Decoder](https://era835viewer.com/x12-277ca-claim-acknowledgment-viewer)** — Decode HIPAA `005010X214` `STC` A3/A7/A8 rejections locally in browser RAM with zero PHI upload.
 - **[X12 277CA STC A3/A7/A8 Rejection Codes & Integer-Cent Batch Math (Gist)](https://gist.github.com/any1tan/a9c3aaa1b0acddcfb302768ceab99172)** — Worked `HL`/`TRN`/`STC`/`QTY`/`AMT` reconciliation reference.
+- **[CMS-1500 Modifier & Place-of-Service Checker (Box 24D/24B)](https://era835viewer.com/cms-1500-modifier-pos-checker)** — Validate Box 24D CPT/HCPCS modifier sequencing (`25`, `59`, `XE/XS/XP/XU`, `50`, `TC/26`, `95`, `GT`, `GY`, `GZ`, `KX`) and Medicare/Commercial Telehealth `POS 10` vs `POS 02` rules locally in browser RAM with zero PHI upload.
+- **[CMS-1500 Box 24D Modifier Sequencing & Telehealth POS 10 vs 02 Guide (Gist)](https://gist.github.com/any1tan/adc900af5d24af5acb4eef839ab3ddbc)** — Payment-first `SV101-3`..`SV101-6` matrix, Medicare `POS 10` vs `POS 02` reimbursement rules, `CO-4`/`CO-97`/`CO-58`/`CO-16` prevention, and Python scrubber logic.
 
 ## License
 
