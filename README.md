@@ -6,6 +6,18 @@ Built for medical billing analysts, clinic RCM automation workflows, and AI codi
 
 ---
 
+## Open-Core (MIT Free) vs. RemitDesk 835 Studio Pro (`$19` One-Time Instant ZIP)
+
+| Edition & Capability | Open-Core MIT (This Repo — `$0`) | [RemitDesk 835 Studio Pro (`$19` One-Time ZIP)](https://ko-fi.com/s/fec410639a) |
+| --- | --- | --- |
+| Zero-PHI `X12 835` `BPR`/`CLP`/`CAS` remittance denial parser & `CARC`/`RARC` explainer (`Python 3.10+` `stdio` + stateless HTTP MCP) | Included (`MIT`) | Included (`MIT`) |
+| Offline HTML5 Remittance Studio (`connect-src 'none'`, 4/5/6-week EFT remittance calendar, penny-exact `BPR02 == sum(CLP04) - sum(PLB)` reconciler, `BPR03='D'` debit reversal check & CMS appeal packet exporter) + Chrome/Firefox MV3 + POSIX CLI | — | **Included in Instant `.ZIP`** |
+| Checkout & Terms | Free (`git clone`) | **[1-Click `$19` Instant Download](https://ko-fi.com/s/fec410639a)** (Card, Apple Pay & PayPal · No Subscription) |
+
+> **Direct `$19` Instant Checkout:** **[Download RemitDesk 835 Studio Pro (`$19` One-Time `.ZIP`)](https://ko-fi.com/s/fec410639a)** — Offline HTML5 Remittance Studio + Chrome/Firefox MV3 + CLI · Free browser viewer: **[era835viewer.com](https://era835viewer.com/)** · All bundles: **[ko-fi.com/1tanany/shop](https://ko-fi.com/1tanany/shop)**
+
+---
+
 ## Live Stateless Demo Endpoint (HTTP JSON-RPC 2.0)
 
 > **Privacy boundary**: The hosted endpoint is strictly stateless (zero database, zero payload logging, read-only container, claim IDs auto-masked). Send **synthetic or de-identified** X12 835 test payloads to the public demo; for real clinic PHI, run the **100% local `stdio` server** included in this repository so zero bytes ever leave your machine.
